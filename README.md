@@ -11,15 +11,14 @@
 ## Course Workspace
 
 This copy follows the upstream `dev` version and adds a Python 3.10
-reproducible environment, compatibility fixes, smoke tests, an extension
-contract, and teaching materials. Students start with
-`docs/STUDENT_QUICK_START.md`; instructors should also read
-`TECHNICAL_NOTES.md` and `docs/INSTRUCTOR_ARCHITECTURE_GUIDE.md`.
+reproducible environment, compatibility fixes, smoke tests, and a focused
+function-extension assignment. Students start with `ASSIGNMENT.md` and
+`CONTRIBUTING.md`.
 
-Course operations are documented in `GITHUB_SETUP.md`,
-`PILOT_PROTOCOL.md`, and `RELEASE_CHECKLIST.md`. Final Word and PDF
-artifacts are in `deliverables/`. Server credentials and local build
-artifacts are intentionally excluded from version control.
+Students submit one PR, identify themselves in its PR body, and receive one
+public `PR Check` result. The check runs the public tests and MostPop smoke test.
+Instructor notes, grades, server credentials, and local build artifacts stay
+outside the student repository.
 
 ## Overview
 
