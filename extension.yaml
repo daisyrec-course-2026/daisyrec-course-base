@@ -1,0 +1,12 @@
+student:
+  github_username: "REPLACE_ME"
+
+extension:
+  module: splitter
+  name: replace_me
+  entry_point: daisy.utils.splitter:split_test
+
+experiment:
+  dataset: ml-100k
+  baseline: tsbr
+  command: bash experiments/run_extension.sh
