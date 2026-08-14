@@ -17,7 +17,7 @@
 - Baseline regression without prior approval: maximum 60.
 - Missing reproducible experiment: maximum 70.
 - Missing meaningful student-authored test: maximum 75.
-- Missing PR or no identifiable deadline commit: incomplete submission policy
+- Missing PR or missing Student ID in the PR body: incomplete submission policy
   applies.
 
 The machine checks provide evidence; they do not replace review of correctness,

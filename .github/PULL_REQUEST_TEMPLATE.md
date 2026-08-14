@@ -1,23 +1,22 @@
-<!-- Do not include a student ID, grade, email address, or credential. -->
+## Student
+
+- Student ID:
+
+> Student ID will be visible on this public PR. Do not include passwords, tokens,
+> private keys, grades, or other credentials.
 
 ## Extension
 
 - Track:
 - Name:
-- Approved through LMS/course form: Yes / No
 
-## Problem
+## Summary
 
-What missing DaisyRec capability does this extension address?
-
-## Design and integration
-
-How does it work, and how does the existing configuration or command-line flow
-reach it? List the main changed files.
+What capability did you add, and where is it integrated into DaisyRec?
 
 ## Tests
 
-What extension-specific tests were added? Include the exact command and result.
+List the extension-specific tests and include the exact command and result.
 
 ## Experiment
 
@@ -29,10 +28,8 @@ List at least two limitations or failure cases.
 
 ## Checklist
 
-- [ ] The title follows `[Assignment][Track] Add short extension name`.
-- [ ] This PR contains one approved extension and no student ID.
-- [ ] `extension.yaml`, `REPORT.md`, the test, and experiment are complete.
+- [ ] This is my only PR for this assignment.
+- [ ] `REPORT.md`, the extension test, and the experiment command are complete.
 - [ ] `bash scripts/validate_submission.sh` passes locally.
-- [ ] Course workflows, validators, datasets, locks, and baseline tests are unchanged.
 - [ ] External code and ideas are attributed.
-- [ ] This PR is ready for review (leave unchecked while Draft).
+- [ ] No credentials or generated result files are included.

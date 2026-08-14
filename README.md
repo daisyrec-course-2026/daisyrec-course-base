@@ -15,9 +15,10 @@ reproducible environment, compatibility fixes, smoke tests, and a focused
 function-extension assignment. Students start with `ASSIGNMENT.md` and
 `CONTRIBUTING.md`.
 
-Instructor operations and teaching materials are maintained separately from the
-public student repository. Server credentials and local build artifacts are
-intentionally excluded from version control.
+Students submit one PR, identify themselves in its PR body, and receive one
+public `PR Check` result. The check runs the public tests and MostPop smoke test.
+Instructor notes, grades, server credentials, and local build artifacts stay
+outside the student repository.
 
 ## Overview
 
