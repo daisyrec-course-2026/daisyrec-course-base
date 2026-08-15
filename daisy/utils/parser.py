@@ -23,6 +23,9 @@ def parse_args():
     parser.add_argument('--prepro', 
                         type=str, 
                         help='dataset preprocess op.: origin/Nfilter/Ncore')
+    parser.add_argument('--metrics',
+                        type=loads,
+                        help='metrics as a JSON array, for example ["recall","novelty"]')
     parser.add_argument('--topk', 
                         type=int, 
                         help='top number of recommend list')
@@ -186,4 +189,3 @@ def json_format_corrector(json_string: str) -> str:
     modified_string = modified_string.replace('"null"', 'null')
 
     return modified_string
-

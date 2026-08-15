@@ -168,7 +168,9 @@ class Preprocessor(object):
         self.level = config['level'] # ui, u, i
         self.logger = config['logger']
 
-        self.get_pop = True if 'popularity' in config['metrics'] else False
+        self.get_pop = any(
+            metric in config['metrics'] for metric in ('popularity', 'novelty')
+        )
 
         self.user_num, self.item_num = None, None
         self.item_pop = None
