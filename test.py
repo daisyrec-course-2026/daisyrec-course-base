@@ -32,6 +32,8 @@ if __name__ == '__main__':
 
     config['user_num'] = user_num
     config['item_num'] = item_num
+    if processor.item_pop is not None:
+        config['item_pop'] = processor.item_pop
 
     ''' Train Test split '''
     splitter = TestSplitter(config)

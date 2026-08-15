@@ -6,7 +6,10 @@ class Metric(object):
     def __init__(self, config) -> None:
         self.metrics = config['metrics']
         self.item_num = config['item_num']
-        self.item_pop = config['item_pop'] if 'coverage' in self.metrics else None
+        self.item_pop = (
+            config['item_pop']
+            if any(metric in self.metrics for metric in ('popularity', 'novelty')) else None
+        )
         self.i_categories = config['i_categories'] if 'diversity' in self.metrics else None
 
     def run(self, test_ur, pred_ur, test_u):
@@ -16,6 +19,8 @@ class Metric(object):
                 kpi = Coverage(pred_ur, self.item_num)
             elif mc == "popularity":
                 kpi = Popularity(test_ur, pred_ur, test_u, self.item_pop)
+            elif mc == "novelty":
+                kpi = Novelty(pred_ur, self.item_pop)
             elif mc == "diversity":
                 kpi = Diversity(pred_ur, self.i_categories)
             elif mc == 'ndcg':
@@ -68,6 +73,16 @@ def Popularity(test_ur, pred_ur, test_u, item_pop):
             res.append(0)
 
     return np.mean(res)
+
+
+def Novelty(pred_ur, item_pop):
+    """Return mean self-information of the recommended items."""
+    if np.asarray(pred_ur).size == 0:
+        return 0.0
+
+    popularity = np.asarray(item_pop, dtype=float)[np.asarray(pred_ur, dtype=int)]
+    safe_popularity = np.clip(popularity, np.finfo(float).tiny, None)
+    return float(np.mean(-np.log2(safe_popularity)))
 
 
 def Diversity(pred_ur, i_categories):
@@ -245,7 +260,8 @@ metrics_config = {
     "auc": {"name": "AUC", "evaluator": AUC},
     "coverage": {"name": "Coverage", "evaluator": Coverage},
     "diversity": {"name": "Diversity", "evaluator": Diversity},
-    "popularity": {"name": "Average Popularity", "evaluator": Popularity}
+    "popularity": {"name": "Average Popularity", "evaluator": Popularity},
+    "novelty": {"name": "Novelty", "evaluator": Novelty}
 }
 
 def calc_ranking_results(test_ur, pred_ur, test_u, config):
